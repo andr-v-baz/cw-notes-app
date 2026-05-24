@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Редагування – Cw Notes App</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar fixed-top navbar-light">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="/notes">Cw Notes App</a>
+    </div>
+</nav>
+
+<div class="container mt-5 col-md-6">
+    <div class="card p-4">
+        <h3 class="mb-3 text-center">Редагувати нотатку</h3>
+
+        <form th:action="@{'/notes/edit/' + ${note.id}}" method="post" enctype="multipart/form-data">
+
+            <div class="mb-3">
+                <label>Заголовок</label>
+                <input type="text" name="title" class="form-control" th:value="${note.title}" required>
+            </div>
+
+            <div class="mb-3">
+                <label>Текст</label>
+                <label>
+                    <textarea name="content" class="form-control" rows="5" th:text="${note.content}"></textarea>
+                </label>
+            </div>
+
+            <h5 class="mb-3">Медіафайли</h5>
+
+            <div th:each="media : ${note.mediaFiles}" class="mb-3">
+
+                <div th:if="${media.fileType == 'image'}" class="gallery-item">
+                    <img th:src="${media.filePath}" class="gallery-img"
+                         data-bs-toggle="modal"
+                         th:data-bs-target="'#imgModalEdit-' + ${media.id}" alt="">
+                </div>
+
+                <div th:if="${media.fileType == 'video'}">
+                    <video th:src="${media.filePath}" controls class="w-100 rounded"></video>
+                </div>
+
+                <div class="modal fade" th:id="'imgModalEdit-' + ${media.id}" tabindex="-1">
+                    <div class="modal-dialog modal-dialog-centered">
+                        <div class="modal-content">
+                            <img th:src="${media.filePath}" class="w-100 rounded">
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <hr>
+
+            <label class="mt-2">Додати ще файлів:</label>
+            <input type="file" name="files" multiple class="form-control mb-4">
+
+            <div class="d-grid">
+                <button type="submit" class="btn btn-primary">Оновити</button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+</body>
+</html>
